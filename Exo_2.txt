@@ -1,0 +1,54 @@
+1. Nombre d’attributs et de méthodes
+
+Dans la classe :
+
+Attributs (dans private) :
+
+string Nom
+
+string Prenom
+
+int Notes[10]
+
+👉 Total : 3 attributs
+
+Méthodes (dans public) :
+
+void saisie()
+
+float moyenne()
+
+void afficher()
+
+bool exae_quo(Student S)
+
+👉 Total : 4 méthodes
+
+2. Méthode float moyenne()
+
+Une version simple, sans trop de fonctions, facile à garder :
+
+float Student::moyenne() {
+    float somme = 0;
+    for (int i = 0; i < 10; i++) {
+        somme += Notes[i];
+    }
+    return somme / 10.0f;
+}
+
+3. Méthode bool exae_quo(Student S)
+
+On compare directement les moyennes :
+
+bool Student::exae_quo(Student S) {
+    return this->moyenne() == S.moyenne();
+}
+
+
+Si vous voulez éviter d'appeler la fonction 2 fois, voici une version encore plus simple :
+
+bool Student::exae_quo(Student S) {
+    float m1 = moyenne();
+    float m2 = S.moyenne();
+    return m1 == m2;
+}

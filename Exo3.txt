@@ -1,0 +1,137 @@
+✅ 1. Combien d’attributs et de méthodes ?
+Dans la classe :
+Attributs (ce qu’un compte possède)
+
+
+int solde → 1 attribut
+
+
+Méthodes (ce qu’un compte peut faire)
+
+
+deposer
+
+
+retirer
+
+
+virerVers
+
+
+afficher
+
+
+→ 4 méthodes
+
+✅ 2. Comment fonctionne virerVers ?
+La méthode :
+virerVers(int montant, Compte destination)
+
+fait ceci :
+
+
+Elle enlève le montant dans ce compte.
+
+
+Elle ajoute ce montant dans le compte destination.
+
+
+👉 Elle fait donc intervenir 2 comptes :
+
+
+le compte qui envoie
+
+
+le compte qui reçoit
+
+
+
+✅ 3. Définition de toutes les méthodes
+Voici un code C++ très simple :
+#include <iostream>
+using namespace std;
+
+class Compte {
+private:
+    int solde = 0;   // L'argent du compte
+
+public:
+    void deposer(int montant) {
+        solde += montant;
+    }
+
+    void retirer(int montant) {
+        solde -= montant;
+    }
+
+    void virerVers(int montant, Compte &destination) { 
+        solde -= montant;          // Retirer chez moi
+        destination.solde += montant; // Ajouter chez lui
+    }
+
+    void afficher() {
+        cout << "Solde = " << solde << " FCFA" << endl;
+    }
+};
+
+
+✅ 4. Programme principal simple
+Voici les instructions demandées, avec un code clair :
+int main() {
+    // 1. Créer deux comptes
+    Compte A;
+    Compte B;
+
+    // 2. Dépôts
+    A.deposer(50000);      // A reçoit 50 000
+    B.deposer(100000);     // B reçoit 100 000
+
+    // 3. Retirer 30 000 du deuxième compte
+    B.retirer(30000);
+
+    // 4. Virement de 25 000 de A vers B
+    A.virerVers(25000, B);
+
+    // 5. Créer un tableau de 10 comptes
+    Compte TABLE[10];
+
+    // 6. Dépôt dans chaque compte
+    // Montant = 200 000 + (100 000 × indice)
+    for (int i = 0; i < 10; i++) {
+        TABLE[i].deposer(200000 + 100000 * i);
+    }
+
+    // 7. Chaque compte envoie 20 000 au compte suivant
+    for (int i = 0; i < 9; i++) {
+        TABLE[i].virerVers(20000, TABLE[i+1]);
+    }
+
+    // 8. Afficher les soldes
+    for (int i = 0; i < 10; i++) {
+        cout << "Compte " << i << " : ";
+        TABLE[i].afficher();
+    }
+
+    return 0;
+}
+
+
+🎉 Explication simple comme pour un enfant :
+
+
+Chaque Compte est une petite tirelire.
+
+
+deposer() → on met de l’argent dans la tirelire.
+
+
+retirer() → on prend de l’argent dans la tirelire.
+
+
+virerVers() → on sort l’argent de ta tirelire et on le met dans celle d’un ami.
+
+
+afficher() → on regarde combien il y a dans la tirelire.
+
+
+Et voilà 😊 Si tu veux, je peux te faire une version encore plus petite ou en style exercice corrigé !
